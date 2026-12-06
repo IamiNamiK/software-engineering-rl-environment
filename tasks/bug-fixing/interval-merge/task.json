@@ -1,0 +1,27 @@
+{
+  "id": "bug-fixing/interval-merge",
+  "version": 1,
+  "title": "Merge overlapping intervals",
+  "category": "bug-fixing",
+  "difficulty": "easy",
+  "language": "python",
+  "summary": "Repair an interval merger that mishandles unsorted input, adjacent ranges, and invalid intervals.",
+  "tags": ["sorting", "boundaries", "input-validation"],
+  "timeouts": {
+    "evaluation_seconds": 180,
+    "benchmark_seconds": 60
+  },
+  "limits": {
+    "memory_mb": 512,
+    "cpus": 1.0
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": null,
+  "reward": {
+    "strategy": "correctness",
+    "correctness_weight": 1.0,
+    "performance_weight": 0.0,
+    "budget_seconds": null
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**"]
+}

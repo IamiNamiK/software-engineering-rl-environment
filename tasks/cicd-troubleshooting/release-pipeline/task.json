@@ -1,0 +1,27 @@
+{
+  "id": "cicd-troubleshooting/release-pipeline",
+  "version": 1,
+  "title": "Repair a reusable Release workflow",
+  "category": "cicd-troubleshooting",
+  "difficulty": "hard",
+  "language": "typescript",
+  "summary": "Reconnect a tag-driven release pipeline: reusable workflow inputs, artifacts, permissions, and version verification.",
+  "tags": ["github-actions", "reusable-workflows", "release-engineering"],
+  "timeouts": {
+    "evaluation_seconds": 120,
+    "benchmark_seconds": 60
+  },
+  "limits": {
+    "memory_mb": 256,
+    "cpus": 0.5
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": null,
+  "reward": {
+    "strategy": "correctness",
+    "correctness_weight": 1.0,
+    "performance_weight": 0.0,
+    "budget_seconds": null
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**"]
+}

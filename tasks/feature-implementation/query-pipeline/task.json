@@ -1,0 +1,27 @@
+{
+  "id": "feature-implementation/query-pipeline",
+  "version": 1,
+  "title": "Implement a query pipeline over record mappings",
+  "category": "feature-implementation",
+  "difficulty": "hard",
+  "language": "python",
+  "summary": "Implement a small filter/sort/limit DSL with operator precedence, dotted paths, strict typing, and pipeline ordering.",
+  "tags": ["parsing", "precedence", "type-safety", "dsl"],
+  "timeouts": {
+    "evaluation_seconds": 240,
+    "benchmark_seconds": 60
+  },
+  "limits": {
+    "memory_mb": 512,
+    "cpus": 1.0
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": null,
+  "reward": {
+    "strategy": "correctness",
+    "correctness_weight": 1.0,
+    "performance_weight": 0.0,
+    "budget_seconds": null
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**"]
+}

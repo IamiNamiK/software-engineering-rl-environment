@@ -1,0 +1,27 @@
+{
+  "id": "feature-implementation/sliding-window-limiter",
+  "version": 1,
+  "title": "Implement a thread-safe sliding window rate limiter",
+  "category": "feature-implementation",
+  "difficulty": "medium",
+  "language": "python",
+  "summary": "Implement a per-key sliding window limiter with injectable clock, capacity introspection, and concurrency safety.",
+  "tags": ["rate-limiting", "concurrency", "time-boundaries"],
+  "timeouts": {
+    "evaluation_seconds": 180,
+    "benchmark_seconds": 60
+  },
+  "limits": {
+    "memory_mb": 512,
+    "cpus": 1.0
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": null,
+  "reward": {
+    "strategy": "correctness",
+    "correctness_weight": 1.0,
+    "performance_weight": 0.0,
+    "budget_seconds": null
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**"]
+}

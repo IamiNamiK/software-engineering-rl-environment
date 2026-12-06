@@ -1,0 +1,19 @@
+{
+  "name": "platform-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared TypeScript packages for the platform CLI and SDK.",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint packages --ext .ts"
+  },
+  "devDependencies": {
+    "typescript": "5.5.3",
+    "vitest": "1.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

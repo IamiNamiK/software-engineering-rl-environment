@@ -1,0 +1,27 @@
+{
+  "id": "performance-optimization/text-search-index",
+  "version": 1,
+  "title": "Build an inverted index for ranked search",
+  "category": "performance-optimization",
+  "difficulty": "hard",
+  "language": "python",
+  "summary": "Replace a full-corpus scan per query with an inverted index while preserving AND semantics and ranking.",
+  "tags": ["inverted-index", "ranking", "latency-budget"],
+  "timeouts": {
+    "evaluation_seconds": 300,
+    "benchmark_seconds": 240
+  },
+  "limits": {
+    "memory_mb": 1024,
+    "cpus": 1.0
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": "python _benchmark/benchmark_search.py",
+  "reward": {
+    "strategy": "correctness_and_performance",
+    "correctness_weight": 0.6,
+    "performance_weight": 0.4,
+    "budget_seconds": 0.15
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**"]
+}

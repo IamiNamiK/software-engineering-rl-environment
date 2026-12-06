@@ -1,0 +1,27 @@
+{
+  "id": "bug-fixing/ledger-reconciliation",
+  "version": 1,
+  "title": "Reconcile a transaction ledger",
+  "category": "bug-fixing",
+  "difficulty": "medium",
+  "language": "python",
+  "summary": "Fix a ledger reconciler that applies transactions out of order, inverts refund signs, and ignores duplicates.",
+  "tags": ["defensive-validation", "ordering", "accounting"],
+  "timeouts": {
+    "evaluation_seconds": 240,
+    "benchmark_seconds": 60
+  },
+  "limits": {
+    "memory_mb": 512,
+    "cpus": 1.0
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": null,
+  "reward": {
+    "strategy": "correctness",
+    "correctness_weight": 1.0,
+    "performance_weight": 0.0,
+    "budget_seconds": null
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**"]
+}

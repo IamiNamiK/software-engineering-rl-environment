@@ -1,0 +1,42 @@
+name: Publish
+
+on:
+  workflow_call:
+    inputs:
+      release_version:
+        description: "Release tag, for example v1.2.3"
+        required: true
+        type: string
+      artifact_name:
+        description: "Build artifact containing package dist directories"
+        required: true
+        type: string
+    secrets:
+      NPM_TOKEN:
+        required: true
+
+jobs:
+  publish:
+    name: Publish packages
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: packages
+      - name: Install dependencies
+        run: npm ci
+      - name: Publish packages
+        run: npm publish --workspaces --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,27 @@
+{
+  "id": "docker-debugging/compose-service-graph",
+  "version": 1,
+  "title": "Repair a Compose service graph",
+  "category": "docker-debugging",
+  "difficulty": "medium",
+  "language": "yaml",
+  "summary": "Fix service discovery, health-gated dependencies, credential handling, persistence, and port exposure in Compose.",
+  "tags": ["docker-compose", "healthchecks", "service-discovery"],
+  "timeouts": {
+    "evaluation_seconds": 120,
+    "benchmark_seconds": 60
+  },
+  "limits": {
+    "memory_mb": 256,
+    "cpus": 0.5
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": null,
+  "reward": {
+    "strategy": "correctness",
+    "correctness_weight": 1.0,
+    "performance_weight": 0.0,
+    "budget_seconds": null
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**", "api/config.py"]
+}

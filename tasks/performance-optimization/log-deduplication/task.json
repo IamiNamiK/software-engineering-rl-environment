@@ -1,0 +1,27 @@
+{
+  "id": "performance-optimization/log-deduplication",
+  "version": 1,
+  "title": "Deduplicate a log stream in linear time",
+  "category": "performance-optimization",
+  "difficulty": "medium",
+  "language": "python",
+  "summary": "Replace a quadratic duplicate scan with a hash-based implementation while preserving first-occurrence order.",
+  "tags": ["hashing", "time-complexity", "streaming"],
+  "timeouts": {
+    "evaluation_seconds": 240,
+    "benchmark_seconds": 180
+  },
+  "limits": {
+    "memory_mb": 512,
+    "cpus": 1.0
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": "python _benchmark/benchmark_dedupe.py",
+  "reward": {
+    "strategy": "correctness_and_performance",
+    "correctness_weight": 0.6,
+    "performance_weight": 0.4,
+    "budget_seconds": 0.08
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**"]
+}

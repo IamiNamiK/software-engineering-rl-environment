@@ -1,0 +1,27 @@
+{
+  "id": "docker-debugging/multi-stage-image",
+  "version": 1,
+  "title": "Repair a production container image definition",
+  "category": "docker-debugging",
+  "difficulty": "easy",
+  "language": "dockerfile",
+  "summary": "Turn a single-stage root image with cache-destroying layers into a pinned, multi-stage, non-root build.",
+  "tags": ["dockerfile", "image-layering", "least-privilege"],
+  "timeouts": {
+    "evaluation_seconds": 120,
+    "benchmark_seconds": 60
+  },
+  "limits": {
+    "memory_mb": 256,
+    "cpus": 0.5
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": null,
+  "reward": {
+    "strategy": "correctness",
+    "correctness_weight": 1.0,
+    "performance_weight": 0.0,
+    "budget_seconds": null
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**", "app.py"]
+}

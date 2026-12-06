@@ -1,0 +1,27 @@
+{
+  "id": "code-refactoring/pricing-rules-engine",
+  "version": 1,
+  "title": "Refactor a pricing engine into data-driven rules",
+  "category": "code-refactoring",
+  "difficulty": "easy",
+  "language": "python",
+  "summary": "Replace hard-coded discount branches with a rule registry, keep behavior stable, and enforce a coupon cap.",
+  "tags": ["table-driven-design", "complexity-limits", "behavior-preservation"],
+  "timeouts": {
+    "evaluation_seconds": 180,
+    "benchmark_seconds": 60
+  },
+  "limits": {
+    "memory_mb": 512,
+    "cpus": 1.0
+  },
+  "test_command": "python -m pytest -q _hidden_tests",
+  "benchmark_command": null,
+  "reward": {
+    "strategy": "correctness",
+    "correctness_weight": 1.0,
+    "performance_weight": 0.0,
+    "budget_seconds": null
+  },
+  "forbidden_paths": ["_hidden_tests/**", ".git/**"]
+}

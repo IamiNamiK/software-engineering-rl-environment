@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-bundle
+          path: packages/*/dist
+
+  publish:
+    needs: [build]
+    uses: ./.github/workflows/publish.yml
+    with:
+      version: ${{ github.ref_name }}
+      artifact: dist
+    secrets: inherit
+
+  announce:
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "released ${{ github.ref_name }}"

@@ -1,0 +1,20 @@
+services:
+  harness:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: se-rl-env:latest
+    working_dir: /opt/harness
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./tasks:/opt/harness/tasks:ro
+      - ./results:/opt/harness/results
+    tmpfs:
+      - /tmp:rw,size=512m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    command: ["list"]

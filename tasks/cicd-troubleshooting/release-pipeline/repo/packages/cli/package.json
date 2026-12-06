@@ -1,0 +1,17 @@
+{
+  "name": "@platform/cli",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "platform": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@platform/core": "1.0.0"
+  }
+}
